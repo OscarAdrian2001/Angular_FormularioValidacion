@@ -1,0 +1,14 @@
+<p>
+    Email: <br>
+    <input type="email" [formControl]="emailCtrl"
+    >
+</p>
+<p *ngIf="emailCtrl.errors && emailCtrl.dirty ">
+    <small *ngIf="emailCtrl.hasError('required') ">El campo es requerido</small><br>
+    <small *ngIf="emailCtrl.hasError('minlength')" >Este campo deber tener minimo 
+    10 caracteres</small><br>
+    <small *ngIf="emailCtrl.hasError('email')" >Este campo deber ser un correo 
+    electronico</small><br>
+</p>
+
+<button [disabled]="emailCtrl.invalid" type ="button" (click)="getEmail($event)">Save</button>

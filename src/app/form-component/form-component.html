@@ -1,0 +1,47 @@
+<form [formGroup]="form" novalidate (ngSubmit)="save($event)">
+
+    <p>
+        Nombre: <br>
+        <input type="text"  formControlName="name">
+    </p>
+
+    <p>
+        Fecha: <br>
+        <input type="date"  formControlName="date">
+    </p>
+
+    <p>
+        Email: <br>
+        <input type="email"  formControlName="email">
+    </p>
+
+    <p>
+        Texto largo: <br>
+        <textarea cols="30" rows="10" formControlName="text"></textarea><br>
+        <small>{{this.form.get('text')?.value.length}}/20</small>
+    </p>
+
+    <div *ngIf="emailField?.errors && emailField?.touched" >
+        <p *ngIf="emailField?.hasError('required')">es un campo requerido</p>
+        <p *ngIf="emailField?.hasError('maxlength')">te pasaste del maximo</p>
+    </div>
+    
+    <p>
+        Categoria:<br>
+        <select formControlName="category">
+            <option value="1">Categoria 1</option>
+            <option value="2">Categoria 2</option>
+            <option value="3">Categoria 3</option>
+
+        </select>
+    </p>
+    <p>
+        Genero: <br>
+        <input type="radio" name="gender" formControlName="gender" value="hombre">Hombre <br>
+        <input type="radio" name="gender"formControlName="gender" value="mujer">Mujer <br>
+        <input type="radio" name="gender"formControlName="gender" value="otro">otro <br>
+
+    </p>
+<button type="button" (click)="doSomeThing()">Accion</button>
+<button type="submit" [disabled]="form.invalid">Guardar</button>
+</form>
